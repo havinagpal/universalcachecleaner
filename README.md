@@ -38,8 +38,9 @@ Designed with a clean Google-inspired **Light & Dark UI**, a live **360° storag
 
 1. Download **`UniversalCacheCleaner.exe`** from the [**Releases**](https://github.com/havinagpal/universalcachecleaner/releases) page.
 2. Double-click to run (automatically opens with Administrator privileges so system caches and DISM are unlocked).
-3. Click **Scan Now** to preview exact reclaimable GBs with zero risk.
-4. Review categories (click **Paths** on any row to inspect folders) and click **Clean Now**.
+3. If Windows Defender SmartScreen shows **"Windows protected your PC"** on an unsigned release, click **More info → Run anyway** (or inspect `src/` and compile locally via `build_portable.bat`).
+4. Click **Scan Now** to preview exact reclaimable GBs with zero risk.
+5. Review categories (click **Paths** on any row to inspect folders) and click **Clean Now**.
 
 ---
 
@@ -60,6 +61,18 @@ $fx = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
 & "$fx\csc.exe" /nologo /target:exe /platform:anycpu /out:dist\CSharpTests.exe /r:"$fx\System.dll" /r:"$fx\System.Core.dll" src\Models.cs src\Safety.cs src\ProcessGuard.cs src\Win32Helpers.cs src\Targets.cs src\ScannerAndEngine.cs tests\CSharpTests.cs
 .\dist\CSharpTests.exe
 ```
+
+---
+
+## Code Signing & Privacy Policy
+
+### Code Signing
+Automated CI builds run on GitHub Actions (`.github/workflows/build.yml`). Free code signing for upcoming releases is provided via [SignPath.io](https://signpath.io/), using a certificate issued by the [SignPath Foundation](https://signpath.org/) (integration in progress; initial `v1.0.0` release is unsigned).
+
+### Privacy Policy
+> **This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.**
+
+Universal Cache Cleaner performs all scanning and deletion strictly offline on your local PC with zero telemetry, analytics, or background network connections. Your web browser is only opened when you explicitly click **Star** (GitHub repository) or **Share on X**.
 
 ---
 
