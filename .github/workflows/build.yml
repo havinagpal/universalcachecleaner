@@ -1,0 +1,45 @@
+name: Build and Test Universal Cache Cleaner
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run C# unit tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $fx = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
+          if (-not (Test-Path dist)) { New-Item -ItemType Directory -Path dist | Out-Null }
+          & "$fx\csc.exe" /nologo /target:exe /platform:anycpu `
+            /out:dist\CSharpTests.exe `
+            /r:"$fx\System.dll" /r:"$fx\System.Core.dll" `
+            src\Models.cs src\Safety.cs src\ProcessGuard.cs src\Win32Helpers.cs src\Targets.cs src\ScannerAndEngine.cs tests\CSharpTests.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\dist\CSharpTests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build portable executable
+        shell: cmd
+        run: build_portable.bat
+
+      - name: Print SHA-256 checksum
+        shell: powershell
+        run: Get-FileHash dist\UniversalCacheCleaner.exe -Algorithm SHA256 | Format-List
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UniversalCacheCleaner
+          path: dist/UniversalCacheCleaner.exe
+          if-no-files-found: error
