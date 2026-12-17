@@ -1,0 +1,21 @@
+# Build & test outputs (upload dist/UniversalCacheCleaner.exe to GitHub Releases)
+dist/
+build/
+*.exe
+*.pdb
+
+# Python / local caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+user_config.json
+settings.ini
+
+# IDE / OS junk
+.vscode/
+.vs/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
